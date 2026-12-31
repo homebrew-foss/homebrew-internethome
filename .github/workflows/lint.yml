@@ -31,6 +31,11 @@ jobs:
       - name: checkout code
         uses: actions/checkout@v7
 
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: setup bun
         uses: oven-sh/setup-bun@v2
         with:
