@@ -1,3 +1,13 @@
+---
+title: "TWIX: Learning Without Labels: Exploring Self-Supervised Learning with Barlow Twins"
+date: "2026-11-11"
+tags: [tilde-5.0, summer, mentoring, machine-learning]
+description: Building an image representation learning pipeline using self-supervised learning.
+permalink: posts/{{ title | slug }}/index.html
+author_name: "Team TWIX"
+author_link: "https://github.com/homebrew-foss/twix"
+---
+
 # TWIX: Learning Without Labels: Exploring Self-Supervised Learning with Barlow Twins
 
 *Building an image representation learning pipeline using PyTorch,
@@ -58,7 +68,7 @@ one and its off-diagonal elements to approach zero.
 
 Unlike approaches that rely on negative image pairs, Barlow Twins uses
 this redundancy-reduction objective to avoid representation collapse.
-![barlow_twins](./images/image-1.png)
+![barlow_twins](/images/twix/image-1.png)
 
 ### References
 
@@ -103,7 +113,7 @@ semantic information from the image.
 
 Getting this balance right is an important part of building an effective
 SSL pipeline.
-![pipeline](./images/image-2.png)
+![pipeline](/images/twix/image-2.png)
 
 ## Designing the Encoder: ResNet-18
 
@@ -170,7 +180,7 @@ An important distinction is that both the encoder and projection head
 are trained during pretraining. Once pretraining is complete, the
 projection head can be discarded, while the encoder is retained for
 downstream tasks.
-![flowchart](./images/image-3.png)
+![flowchart](/images/twix/image-3.png)
 
 ## Experimenting with Training Configurations
 
@@ -186,7 +196,7 @@ Our initial experiment used:
 
 This initial configuration achieved **72.64% downstream classification
 accuracy**.
-![result](./images/image-4.png)
+![result](/images/twix/image-4.png)
 
 After establishing this baseline, we decided to experiment with a more
 refined optimization strategy.
@@ -232,7 +242,7 @@ fair comparison would require a supervised baseline trained and
 evaluated under comparable conditions.
 
 
-![result](./images/image-7.png)
+![result](/images/twix/image-7.png)
 
 
 
@@ -241,14 +251,14 @@ improved optimization and a longer training schedule could produce
 better representations.
 
 
-![result](./images/image-5.png)
+![result](/images/twix/image-5.png)
 
 
 
 
 
 
-![result](./images/image-6.png)
+![result](/images/twix/image-6.png)
 ## What We Learned
 
 This project helped us understand that training a neural network
