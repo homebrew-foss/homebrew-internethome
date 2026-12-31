@@ -1,8 +1,7 @@
 const { DateTime } = require("luxon");
 const readingTime = require("eleventy-plugin-reading-time");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
+const pluginRss = require("@11ty/eleventy-plugin-rss").default;
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const htmlmin = require("html-minifier");
 const fs = require("fs");
 const path = require("path");
 
@@ -33,10 +32,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(syntaxHighlight);
 
-  // Note: eleventyConfig.markdownHighlighter is null here (plugins are applied
-  // after this function returns). Syntax highlighting still works because
-  // Eleventy 1.0.2's Markdown engine re-applies config.markdownHighlighter to
-  // this library via `mdLib.set({ highlight })` on init.
   const markdownLib = markdownIt({
     html: true,
     linkify: true,
@@ -159,9 +154,10 @@ module.exports = function (eleventyConfig) {
       });
   });
 
-  eleventyConfig.addTransform("htmlmin", function (content, outputPath) {
+  eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html") && isProd) {
-      return htmlmin.minify(content, {
+      const { minify } = await import("html-minifier");
+      return minify(content, {
         removeComments: true,
         collapseWhitespace: true,
         useShortDoctype: true,
